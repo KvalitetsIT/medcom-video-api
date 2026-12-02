@@ -37,6 +37,7 @@ public class ExceptionMapper {
         notValidDataErrorsToDetailedError.put(NotValidDataErrors.URI_IS_INVALID.getErrorCode(), DetailedError.DetailedErrorCodeEnum._33);
         notValidDataErrorsToDetailedError.put(NotValidDataErrors.SCHEDULING_INFO_RESERVATION_PIN_COMBINATION.getErrorCode(), DetailedError.DetailedErrorCodeEnum._34);
         notValidDataErrorsToDetailedError.put(NotValidDataErrors.ADDITIONAL_INFO_KEYS_NOT_UNIQUE_FOR_MEETING.getErrorCode(), DetailedError.DetailedErrorCodeEnum._35);
+        notValidDataErrorsToDetailedError.put(NotValidDataErrors.INVALID_PIN_LENGTH.getErrorCode(), DetailedError.DetailedErrorCodeEnum._37);
     }
 
     public static DetailedError.DetailedErrorCodeEnum fromNotAcceptable(int notAcceptableErrorCode) {

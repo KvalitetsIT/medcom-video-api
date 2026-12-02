@@ -191,6 +191,7 @@ public class SchedulingInfoServiceImpl implements SchedulingInfoService {
 		else {
 			schedulingInfo.setGuestPin(createGuestPin(schedulingTemplate));
 		}
+		validatePinLengths(schedulingInfo.getHostPin(), schedulingInfo.getGuestPin());
 
 		schedulingInfo.setVMRAvailableBefore(schedulingTemplate.getVMRAvailableBefore());
 		Calendar cal = Calendar.getInstance();
@@ -359,6 +360,12 @@ public class SchedulingInfoServiceImpl implements SchedulingInfoService {
 		}
 
 		return randomUri;
+	}
+
+	private void validatePinLengths(Long hostPin, Long guestPin) throws NotValidDataException {
+		if (hostPin != null && guestPin != null && hostPin.toString().length() != guestPin.toString().length()) {
+			throw new NotValidDataException(NotValidDataErrors.INVALID_PIN_LENGTH);
+		}
 	}
 
 	private Long createGuestPin(SchedulingTemplate schedulingTemplate) throws NotAcceptableException {
@@ -592,8 +599,9 @@ public class SchedulingInfoServiceImpl implements SchedulingInfoService {
 	}
 
 	@Override
-	public SchedulingInfo attachMeetingToSchedulingInfo(Meeting meeting, SchedulingInfo schedulingInfo, boolean fromOverflow) {
+	public SchedulingInfo attachMeetingToSchedulingInfo(Meeting meeting, SchedulingInfo schedulingInfo, boolean fromOverflow) throws NotValidDataException {
 		var performanceLogger = new PerformanceLogger("Attach meeting to sched info");
+		validatePinLengths(schedulingInfo.getHostPin(), schedulingInfo.getGuestPin());
 
 		var organisationFromSchedulingInfo = schedulingInfo.getOrganisation().getOrganisationId();
 
@@ -628,7 +636,7 @@ public class SchedulingInfoServiceImpl implements SchedulingInfoService {
 
 	@Override
 	@Transactional(rollbackFor = Throwable.class)
-	public SchedulingInfo attachMeetingToSchedulingInfo(Meeting meeting, CreateMeetingDto createMeetingDto) {
+	public SchedulingInfo attachMeetingToSchedulingInfo(Meeting meeting, CreateMeetingDto createMeetingDto) throws NotValidDataException {
 		var performanceLogger = new PerformanceLogger("SchedulingInfoServiceImpl.attachMeetingToSchedulingInfo");
 		boolean fromOverflow = false;
 		long organisationId = findPoolOrganisation(meeting.getOrganisation());
