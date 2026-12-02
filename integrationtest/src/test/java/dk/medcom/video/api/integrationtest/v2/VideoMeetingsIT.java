@@ -779,6 +779,37 @@ class VideoMeetingsIT extends AbstractIntegrationTest {
     }
 
     @Test
+    void testCreateMeetingRejectsDifferentPinLengthsAndRollsBack() throws JSONException, SQLException {
+
+        //given
+        var externalId = randomString();
+        var label = randomString();
+        var infoKey = randomString();
+        var input = new CreateMeeting()
+                .subject(randomString())
+                .startTime(OffsetDateTime.now().plusHours(1))
+                .endTime(OffsetDateTime.now().plusHours(2))
+                .schedulingTemplateId(201L)
+                .externalId(externalId)
+                .hostPin(12345)
+                .guestPin(1234)
+                .labels(List.of(label))
+                .additionalInformation(List.of(new AdditionalInformationType().key(infoKey).value("value")));
+
+        // when
+        var expectedException = assertThrows(ApiException.class, () -> videoMeetingsV2Api.v2MeetingsPost(input));
+
+        // then
+        assertEquals(400, expectedException.getCode());
+        assertTrue(expectedException.getResponseBody().contains("\"detailed_error_code\":\"37\""));
+        assertTrue(expectedException.getResponseBody().contains("\"detailed_error\":\"Invalid PIN: Guest PIN must be blank, or the same number of digits as the Host PIN\""));
+
+        verifyRowDoesNotExistInDatabase("SELECT 1 FROM meetings WHERE external_id = ?", externalId);
+        verifyRowDoesNotExistInDatabase("SELECT 1 FROM meeting_labels WHERE label = ?", label);
+        verifyRowDoesNotExistInDatabase("SELECT 1 FROM meeting_additional_info WHERE info_key = ?", infoKey);
+    }
+
+    @Test
     void testV2MeetingsPostWithSchedulingInfo() throws ApiException {
         var input = randomCreateMeeting();
         var meeting = videoMeetingsV2Api.v2MeetingsPost(input);
