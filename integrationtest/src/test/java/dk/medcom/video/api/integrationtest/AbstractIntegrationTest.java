@@ -69,6 +69,9 @@ public abstract class AbstractIntegrationTest {
         serviceStarter.verifyRowExistsInDatabase(sql);
     }
 
+    protected void verifyRowDoesNotExistInDatabase(String sql, String value) throws SQLException {
+        serviceStarter.verifyRowDoesNotExistInDatabase(sql, value);
+    }
 
     protected static void assertStatus(int expectedCode, Executable call) {
         var ex = assertThrows(ApiException.class, call);

@@ -252,6 +252,31 @@ public class MeetingIT extends IntegrationWithOrganisationServiceTest {
 	}
 
 	@Test
+	public void testCreateMeetingRejectsDifferentPinLengthsAndRollsBack() throws SQLException {
+		// given
+		var externalId = UUID.randomUUID().toString();
+		var label = UUID.randomUUID().toString();
+		var infoKey = UUID.randomUUID().toString();
+		var createMeeting = createMeeting(externalId);
+		createMeeting.setHostPin(12345);
+		createMeeting.setGuestPin(1234);
+		createMeeting.setLabels(List.of(label));
+		createMeeting.setAdditionalInformation(List.of(createAdditionalInformationType(infoKey, "value")));
+
+		// when
+		var expectedException = assertThrows(ApiException.class, () -> videoMeetings.meetingsPost(createMeeting));
+
+		// then
+		assertEquals(400, expectedException.getCode());
+		assertTrue(expectedException.getResponseBody().contains("\"errorCode\":130,"));
+		assertTrue(expectedException.getResponseBody().contains("\"errorText\":\"Invalid PIN: Guest PIN must be blank, or the same number of digits as the Host PIN\""));
+
+		verifyRowDoesNotExistInDatabase("SELECT 1 FROM meetings WHERE external_id = ?", externalId);
+		verifyRowDoesNotExistInDatabase("SELECT 1 FROM meeting_labels WHERE label = ?", label);
+		verifyRowDoesNotExistInDatabase("SELECT 1 FROM meeting_additional_info WHERE info_key = ?", infoKey);
+	}
+
+	@Test
 	public void testGuestMicIsMuted() {
 		var result = getClient()
 				.path("meetings")

@@ -25,6 +25,7 @@ import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Base64;
 import java.util.Calendar;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
 
@@ -353,6 +354,42 @@ public class SchedulingInfoIT extends IntegrationWithOrganisationServiceTest {
 		schedulingInfo = schedulingInfoApi.schedulingInfoUuidGet(result.getUuid());
 		assertNotNull(schedulingInfo);
 		assertEquals(reservationId, schedulingInfo.getReservationId());
+	}
+
+	@Test
+	public void testCreateMeetingRejectsReservedSchedulingInfoWithDifferentPinLengthsAndRollsBack() throws ApiException, SQLException {
+		// given
+		var videoMeetingApi = new VideoMeetingsApi(schedulingInfoApi.getApiClient());
+		var reservationId = UUID.fromString("2facfd44-058c-4c48-bf1a-ae92e16d6166");
+		var externalId = UUID.randomUUID().toString();
+		var label = UUID.randomUUID().toString();
+		var infoKey = UUID.randomUUID().toString();
+
+		var createMeeting = new CreateMeeting()
+				.subject("This is a subject!")
+				.startTime(OffsetDateTime.now())
+				.endTime(OffsetDateTime.now().plusHours(2))
+				.schedulingInfoReservationId(reservationId)
+				.externalId(externalId)
+				.labels(List.of(label))
+				.additionalInformation(List.of(new AdditionalInformationType().key(infoKey).value("value")));
+
+		// when
+		var expectedException = assertThrows(ApiException.class, () -> videoMeetingApi.meetingsPost(createMeeting));
+
+		// then
+		assertEquals(400, expectedException.getCode());
+		assertTrue(expectedException.getResponseBody().contains("\"errorCode\":130,"));
+		assertTrue(expectedException.getResponseBody().contains("\"errorText\":\"Invalid PIN: Guest PIN must be blank, or the same number of digits as the Host PIN\""));
+
+		verifyRowDoesNotExistInDatabase("SELECT 1 FROM meetings WHERE external_id = ?", externalId);
+		verifyRowDoesNotExistInDatabase("SELECT 1 FROM meeting_labels WHERE label = ?", label);
+		verifyRowDoesNotExistInDatabase("SELECT 1 FROM meeting_additional_info WHERE info_key = ?", infoKey);
+
+		var schedulingInfo = schedulingInfoApi.schedulingInfoReserveUuidGet(reservationId);
+		assertNotNull(schedulingInfo);
+		assertEquals(reservationId, schedulingInfo.getReservationId());
+		assertNull(schedulingInfo.getMeetingDetails());
 	}
 
 	@Test

@@ -119,6 +119,10 @@ INSERT INTO scheduling_info (id, uuid, host_pin, guest_pin, vmravailable_before,
 INSERT INTO scheduling_info (id, uuid, host_pin, guest_pin, vmravailable_before, vmrstart_time, max_participants, end_meeting_on_end_time, uri_with_domain, uri_without_domain, scheduling_template_id, provision_status, provision_status_description, provision_timestamp,  provisionvmrid, meetings_id, portal_link, ivr_theme, created_by, created_time, updated_by, updated_time, organisation_id, pool_overflow, vmr_type, host_view, guest_view, vmr_quality, enable_overlay_text, guests_can_present, force_presenter_into_main, force_encryption, mute_all_guests, uri_domain, direct_media, call_type)
     VALUES (416, uuid(), 1001, 2001, 15, '2018-10-02 14:45:00', 10, 1, '4015@test.dk', '4015', 201, 'PROVISIONED_OK', 'all ok', '2018-10-02 14:45:33', null, null, 'https://portal-test.vconf.dk/?url=4015@test.dk&pin=2001&start_dato=2018-10-02T15:00:00&microphone=on', '/api/admin/configuration/v1/ivr_theme/10/', 103, '2018-09-02 15:00:00', NULL, NULL, 1, 0, 'lecture', 'one_main_seven_pips', 'one_main_seven_pips', 'fullhd', true, true, true, false, false, 'test.dk', 'never', 'call-type-reserve');
 
+-- Reserved scheduling info with different PIN lengths for the meeting creation regression test
+INSERT INTO scheduling_info (id, uuid, host_pin, guest_pin, vmravailable_before, vmrstart_time, max_participants, end_meeting_on_end_time, uri_with_domain, uri_without_domain, uri_domain, scheduling_template_id, provision_status, provision_timestamp, meetings_id, organisation_id, reservation_id, vmr_type, host_view, guest_view, vmr_quality)
+VALUES (417, '24a549b1-efc4-4356-bcb5-94c72ba0af76', 12345, 1234, 15, '2018-10-02 14:45:00', 10, 1, '4016@test.dk', '4016', 'test.dk', 201, 'PROVISIONED_OK', '2018-10-02 14:45:33', NULL, 1, '7e193ccd-1366-47b6-a592-9d8b63aa8d8a', 'conference', 'one_main_seven_pips', 'one_main_seven_pips', 'hd');
+
 -- * meeting_labels * (id, meeting_id, label)
 INSERT INTO meeting_labels (id, meeting_id, label) VALUES (501, 301, "this is a label");
 INSERT INTO meeting_labels (id, meeting_id, label) VALUES (502, 302, "this is a label");

@@ -408,4 +408,16 @@ public class ServiceStarter {
         }
         st.close();
     }
+
+    void verifyRowDoesNotExistInDatabase(String sql, String value) throws SQLException {
+        try (Connection connection = DriverManager.getConnection(jdbcUrl, jdbcUser, jdbcPass);
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, value);
+            try (ResultSet result = statement.executeQuery()) {
+                if (result.next()) {
+                    throw new RuntimeException("Unexpected row for query: " + sql + " (value: " + value + ")");
+                }
+            }
+        }
+    }
 }
