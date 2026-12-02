@@ -2227,7 +2227,8 @@ components:
                 * 33: 'Supplied URI contains invalid characters. Valid characters: [A-Z], [a-z] and [0-9].' <br>
                 * 34: 'Scheduling info reservation can not be used in combination with guest pin and/or host pin.' <br>
                 * 35: 'Additional info keys not unique for meeting.' <br>
-                * 36: 'Must set at least one query parameter, when searching for meeting.'
+                * 36: 'Must set at least one query parameter, when searching for meeting.' <br>
+                * 37: 'Invalid PIN: Guest PIN must be blank, or the same number of digits as the Host PIN'
               type: string
               enum:
                 - 10
@@ -2257,6 +2258,7 @@ components:
                 - 34
                 - 35
                 - 36
+                - 37
 
     basicError:
       type: object

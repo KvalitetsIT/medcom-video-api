@@ -2113,7 +2113,9 @@ components:
         - errorCode: 110 <br>
           errorText: 'Scheduling info reservation can not be used in combination with guest pin and/or host pin.' <br>
         - errorCode: 120 <br>
-          errorText: "Additional info keys not unique for meeting."
+          errorText: "Additional info keys not unique for meeting." <br>
+        - errorCode: 130 <br>
+          errorText: 'Invalid PIN: Guest PIN must be blank, or the same number of digits as the Host PIN'
       enum:
         - 10
         - 11
@@ -2132,3 +2134,4 @@ components:
         - 100
         - 110
         - 120
+        - 130
