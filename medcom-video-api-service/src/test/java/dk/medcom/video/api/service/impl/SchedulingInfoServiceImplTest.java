@@ -350,6 +350,25 @@ public class SchedulingInfoServiceImplTest {
     }
 
     @Test
+    public void testCreateSchedulingInfoServiceRejectsDifferentPinLengthsForNewSchedulingInfo() throws Exception {
+        // given
+        Meeting meeting = new Meeting();
+        CreateMeetingDto createMeetingDto = new CreateMeetingDto();
+        createMeetingDto.setSchedulingTemplateId(SCHEDULING_TEMPLATE_ID);
+        createMeetingDto.setHostPin(12345);
+        createMeetingDto.setGuestPin(1234);
+
+        // when
+        var error = assertThrows(NotValidDataException.class, () -> createSchedulingInfoService().createSchedulingInfo(meeting, createMeetingDto));
+
+        // then
+        assertEquals(NotValidDataErrors.INVALID_PIN_LENGTH.getErrorCode(), error.getErrorCode());
+        assertEquals("Invalid PIN: Guest PIN must be blank, or the same number of digits as the Host PIN", error.getErrorText());
+        Mockito.verify(schedulingInfoRepository, Mockito.never()).save(Mockito.any());
+        Mockito.verifyNoInteractions(schedulingInfoEventPublisher);
+    }
+
+    @Test
     public void testCreateSchedulingInfoPooling() throws NotValidDataException, PermissionDeniedException, NotAcceptableException {
         Calendar calendar = Calendar.getInstance();
         calendar.set(2019, Calendar.OCTOBER, 10, 9, 0, 0);
@@ -1238,8 +1257,8 @@ public class SchedulingInfoServiceImplTest {
         schedulingTemplate.setMaxParticipants(10);
         schedulingTemplate.setIvrTheme("some theme");
         schedulingTemplate.setHostPinRequired(true);
-        schedulingTemplate.setHostPinRangeLow(10000L);
-        schedulingTemplate.setHostPinRangeHigh(20000L);
+        schedulingTemplate.setHostPinRangeLow(1000L);
+        schedulingTemplate.setHostPinRangeHigh(2000L);
         schedulingTemplate.setGuestPinRequired(true);
         schedulingTemplate.setGuestPinRangeLow(4000L);
         schedulingTemplate.setGuestPinRangeHigh(5000L);

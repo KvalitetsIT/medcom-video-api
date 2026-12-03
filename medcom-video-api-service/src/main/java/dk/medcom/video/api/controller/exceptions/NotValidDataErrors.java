@@ -18,7 +18,8 @@ public enum NotValidDataErrors {
     URI_ALREADY_USED(90, "Supplied URI already used"),
     URI_IS_INVALID(100, "Supplied URI contains invalid characters. Valid characters: [A-Z], [a-z] and [0-9]." ),
     SCHEDULING_INFO_RESERVATION_PIN_COMBINATION(110, "Scheduling info reservation can not be used in combination with guest pin and/or host pin."),
-    ADDITIONAL_INFO_KEYS_NOT_UNIQUE_FOR_MEETING(120, "Additional info keys not unique for meeting.");
+    ADDITIONAL_INFO_KEYS_NOT_UNIQUE_FOR_MEETING(120, "Additional info keys not unique for meeting."),
+    INVALID_PIN_LENGTH(130, "Invalid PIN: Guest PIN must be blank, or the same number of digits as the Host PIN");
 
     private final int errorCode;
     private final String errorText;

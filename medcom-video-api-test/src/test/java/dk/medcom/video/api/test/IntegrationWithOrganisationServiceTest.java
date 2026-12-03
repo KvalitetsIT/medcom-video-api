@@ -329,4 +329,16 @@ public class IntegrationWithOrganisationServiceTest {
 		}
 		st.close();
 	}
+
+	void verifyRowDoesNotExistInDatabase(String sql, String value) throws SQLException {
+		try (Connection connection = DriverManager.getConnection(mariadb.getJdbcUrl(), DB_USER, DB_PASSWORD);
+			 PreparedStatement statement = connection.prepareStatement(sql)) {
+			statement.setString(1, value);
+			try (ResultSet result = statement.executeQuery()) {
+				if (result.next()) {
+					throw new RuntimeException("Unexpected row for query: " + sql + " (value: " + value + ")");
+				}
+			}
+		}
+	}
 }

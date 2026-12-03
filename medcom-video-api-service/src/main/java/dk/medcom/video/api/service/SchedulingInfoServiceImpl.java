@@ -191,6 +191,7 @@ public class SchedulingInfoServiceImpl implements SchedulingInfoService {
 		else {
 			schedulingInfo.setGuestPin(createGuestPin(schedulingTemplate));
 		}
+		validatePinLengths(schedulingInfo.getHostPin(), schedulingInfo.getGuestPin());
 
 		schedulingInfo.setVMRAvailableBefore(schedulingTemplate.getVMRAvailableBefore());
 		Calendar cal = Calendar.getInstance();
@@ -364,6 +365,12 @@ public class SchedulingInfoServiceImpl implements SchedulingInfoService {
 		}
 
 		return randomUri;
+	}
+
+	private void validatePinLengths(Long hostPin, Long guestPin) throws NotValidDataException {
+		if (hostPin != null && guestPin != null && hostPin.toString().length() != guestPin.toString().length()) {
+			throw new NotValidDataException(NotValidDataErrors.INVALID_PIN_LENGTH);
+		}
 	}
 
 	private Long createGuestPin(SchedulingTemplate schedulingTemplate) throws NotAcceptableException {
