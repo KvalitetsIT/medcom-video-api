@@ -369,24 +369,6 @@ public class SchedulingInfoServiceImplTest {
     }
 
     @Test
-    public void testCreateSchedulingInfoServiceRejectsDifferentPinLengthsForExistingSchedulingInfo() {
-
-        // given
-        SchedulingInfo schedulingInfo = new SchedulingInfo();
-        schedulingInfo.setHostPin(12345L);
-        schedulingInfo.setGuestPin(1234L);
-
-        // when
-        var error = assertThrows(NotValidDataException.class, () -> createSchedulingInfoService().attachMeetingToSchedulingInfo(new Meeting(), schedulingInfo, false));
-
-        // then
-        assertEquals(NotValidDataErrors.INVALID_PIN_LENGTH.getErrorCode(), error.getErrorCode());
-        assertEquals("Invalid PIN: Guest PIN must be blank, or the same number of digits as the Host PIN", error.getErrorText());
-        Mockito.verify(schedulingInfoRepository, Mockito.never()).save(Mockito.any());
-        Mockito.verifyNoInteractions(schedulingInfoEventPublisher);
-    }
-
-    @Test
     public void testCreateSchedulingInfoPooling() throws NotValidDataException, PermissionDeniedException, NotAcceptableException {
         Calendar calendar = Calendar.getInstance();
         calendar.set(2019, Calendar.OCTOBER, 10, 9, 0, 0);
@@ -702,7 +684,7 @@ public class SchedulingInfoServiceImplTest {
     }
 
     @Test
-    public void testAttachMeetingToSchedulingInfo() throws PermissionDeniedException, NotValidDataException {
+    public void testAttachMeetingToSchedulingInfo() throws PermissionDeniedException {
         var organisation = createOrganisation();
         Mockito.when(meetingUserService.getOrCreateCurrentMeetingUser()).thenReturn(createMeetingUser(organisation));
 
@@ -735,7 +717,7 @@ public class SchedulingInfoServiceImplTest {
     }
 
     @Test
-    public void testAttachMeetingToSchedulingInfoOverflowPool() throws PermissionDeniedException, NotValidDataException {
+    public void testAttachMeetingToSchedulingInfoOverflowPool() throws PermissionDeniedException {
         Mockito.when(meetingUserService.getOrCreateCurrentMeetingUser()).thenReturn(createMeetingUser(createOrganisation()));
 
         UserContext userContext = new UserContextImpl(POOL_ORG, "test@test.dk", UserRole.ADMIN, null);
@@ -776,7 +758,7 @@ public class SchedulingInfoServiceImplTest {
     }
 
     @Test
-    public void testAttachMeetingToSchedulingInfoNoFreePool() throws NotValidDataException {
+    public void testAttachMeetingToSchedulingInfoNoFreePool() {
         UserContext userContext = new UserContextImpl(POOL_ORG, "test@test.dk", UserRole.ADMIN, null);
         Mockito.when(userContextService.getUserContext()).thenReturn(userContext);
 
@@ -801,7 +783,7 @@ public class SchedulingInfoServiceImplTest {
     }
 
     @Test
-    public void testAttachMeetingToSchedulingInfoNoPoolOrganisation() throws NotValidDataException {
+    public void testAttachMeetingToSchedulingInfoNoPoolOrganisation() {
         UserContext userContext = new UserContextImpl(NON_POOL_ORG, "test@test.dk", UserRole.ADMIN, null);
         Mockito.when(userContextService.getUserContext()).thenReturn(userContext);
 
@@ -893,7 +875,7 @@ public class SchedulingInfoServiceImplTest {
     }
 
     @Test
-    public void testAttachMeetingToSchedulingInfoMicrophoneOff() throws PermissionDeniedException, NotValidDataException {
+    public void testAttachMeetingToSchedulingInfoMicrophoneOff() throws PermissionDeniedException {
         Mockito.when(meetingUserService.getOrCreateCurrentMeetingUser()).thenReturn(createMeetingUser(createOrganisation()));
 
         var schedulingInfo = createSchedulingInfo();
@@ -924,7 +906,7 @@ public class SchedulingInfoServiceImplTest {
     }
 
     @Test
-    public void testAttachMeetingToSchedulingInfoMicrophoneMuted() throws PermissionDeniedException, NotValidDataException {
+    public void testAttachMeetingToSchedulingInfoMicrophoneMuted() throws PermissionDeniedException {
         Mockito.when(meetingUserService.getOrCreateCurrentMeetingUser()).thenReturn(createMeetingUser(createOrganisation()));
 
         var schedulingInfo = createSchedulingInfo();

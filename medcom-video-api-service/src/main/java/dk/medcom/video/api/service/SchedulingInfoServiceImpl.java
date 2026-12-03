@@ -604,9 +604,8 @@ public class SchedulingInfoServiceImpl implements SchedulingInfoService {
 	}
 
 	@Override
-	public SchedulingInfo attachMeetingToSchedulingInfo(Meeting meeting, SchedulingInfo schedulingInfo, boolean fromOverflow) throws NotValidDataException {
+	public SchedulingInfo attachMeetingToSchedulingInfo(Meeting meeting, SchedulingInfo schedulingInfo, boolean fromOverflow) {
 		var performanceLogger = new PerformanceLogger("Attach meeting to sched info");
-		validatePinLengths(schedulingInfo.getHostPin(), schedulingInfo.getGuestPin());
 
 		var organisationFromSchedulingInfo = schedulingInfo.getOrganisation().getOrganisationId();
 
@@ -641,7 +640,7 @@ public class SchedulingInfoServiceImpl implements SchedulingInfoService {
 
 	@Override
 	@Transactional(rollbackFor = Throwable.class)
-	public SchedulingInfo attachMeetingToSchedulingInfo(Meeting meeting, CreateMeetingDto createMeetingDto) throws NotValidDataException {
+	public SchedulingInfo attachMeetingToSchedulingInfo(Meeting meeting, CreateMeetingDto createMeetingDto) {
 		var performanceLogger = new PerformanceLogger("SchedulingInfoServiceImpl.attachMeetingToSchedulingInfo");
 		boolean fromOverflow = false;
 		long organisationId = findPoolOrganisation(meeting.getOrganisation());
