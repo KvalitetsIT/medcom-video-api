@@ -22,7 +22,6 @@ import java.net.http.HttpResponse;
 import java.sql.SQLException;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
-import java.util.List;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -775,41 +774,6 @@ class VideoSchedulingInformationIT extends AbstractIntegrationTest {
         assertEquals(reservationId, schedulingInfo.getReservationId());
 
         testMeetingLinks(result.getUuid(), result.getLinks());
-    }
-
-    @Test
-    void testCreateMeetingRejectsReservedSchedulingInfoWithDifferentPinLengthsAndRollsBack() throws ApiException, SQLException {
-        // given
-        var reservationId = UUID.fromString("7e193ccd-1366-47b6-a592-9d8b63aa8d8a");
-        var externalId = UUID.randomUUID().toString();
-        var label = UUID.randomUUID().toString();
-        var infoKey = UUID.randomUUID().toString();
-
-        var createMeeting = new CreateMeeting()
-                .subject("This is a subject!")
-                .startTime(OffsetDateTime.now())
-                .endTime(OffsetDateTime.now().plusHours(2))
-                .schedulingInfoReservationId(reservationId)
-                .externalId(externalId)
-                .labels(List.of(label))
-                .additionalInformation(List.of(new AdditionalInformationType().key(infoKey).value("value")));
-
-        // when
-        var expectedException = assertThrows(ApiException.class, () -> videoMeetingsV2Api.v2MeetingsPost(createMeeting));
-
-        // then
-        assertEquals(400, expectedException.getCode());
-        assertTrue(expectedException.getResponseBody().contains("\"detailed_error_code\":\"37\""));
-        assertTrue(expectedException.getResponseBody().contains("\"detailed_error\":\"Invalid PIN: Guest PIN must be blank, or the same number of digits as the Host PIN\""));
-
-        verifyRowDoesNotExistInDatabase("SELECT 1 FROM meetings WHERE external_id = ?", externalId);
-        verifyRowDoesNotExistInDatabase("SELECT 1 FROM meeting_labels WHERE label = ?", label);
-        verifyRowDoesNotExistInDatabase("SELECT 1 FROM meeting_additional_info WHERE info_key = ?", infoKey);
-
-        var schedulingInfo = videoSchedulingInformationV2Api.v2SchedulingInfoReserveUuidGet(reservationId);
-        assertNotNull(schedulingInfo);
-        assertEquals(reservationId, schedulingInfo.getReservationId());
-        assertNull(schedulingInfo.getMeetingDetails());
     }
 
     @Test

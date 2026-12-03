@@ -121,15 +121,15 @@ public class MeetingServiceImplTest {
 		return createMeetingDto;
 	}
 
-	private MeetingService createMeetingServiceMocked(UserContext userContext, MeetingUser meetingUser, String meetingUuid, ProvisionStatus provisionStatus) throws PermissionDeniedException, RessourceNotFoundException, NotValidDataException {
+	private MeetingService createMeetingServiceMocked(UserContext userContext, MeetingUser meetingUser, String meetingUuid, ProvisionStatus provisionStatus) throws PermissionDeniedException, RessourceNotFoundException {
 		return createMeetingServiceMocked(userContext, meetingUser, meetingUuid, provisionStatus, meetingLabelRepository, null);
 	}
 
-	private MeetingService createMeetingServiceMocked(UserContext userContext, MeetingUser meetingUser, String meetingUuid, ProvisionStatus provisionStatus, Integer userOrganisationPoolSize) throws PermissionDeniedException, RessourceNotFoundException, NotValidDataException {
+	private MeetingService createMeetingServiceMocked(UserContext userContext, MeetingUser meetingUser, String meetingUuid, ProvisionStatus provisionStatus, Integer userOrganisationPoolSize) throws PermissionDeniedException, RessourceNotFoundException {
 		return createMeetingServiceMocked(userContext, meetingUser, meetingUuid, provisionStatus, meetingLabelRepository, userOrganisationPoolSize);
 	}
 
-	private MeetingService createMeetingServiceMocked(UserContext userContext, MeetingUser meetingUser, String meetingUuid, ProvisionStatus provisionStatus, MeetingLabelRepository meetingLabelRepository, Integer userOrganistionPoolSize) throws PermissionDeniedException, RessourceNotFoundException, NotValidDataException {
+	private MeetingService createMeetingServiceMocked(UserContext userContext, MeetingUser meetingUser, String meetingUuid, ProvisionStatus provisionStatus, MeetingLabelRepository meetingLabelRepository, Integer userOrganistionPoolSize) throws PermissionDeniedException, RessourceNotFoundException {
 
 		meetingRepository = Mockito.mock(MeetingRepository.class);
 		MeetingUserServiceImpl meetingUserService = Mockito.mock(MeetingUserServiceImpl.class);
@@ -311,7 +311,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testMeetingUpdatesAdditionalInformationThrowsException() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testMeetingUpdatesAdditionalInformationThrowsException() throws RessourceNotFoundException, PermissionDeniedException {
 		// Given
 		String uuid = "7cc82183-0d47-439a-a00c-38f7a5a01fce";
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.USER, null);
@@ -434,7 +434,7 @@ public class MeetingServiceImplTest {
 
 
 	@Test
-	public void deleteMeetingDeletesLabels() throws PermissionDeniedException, RessourceNotFoundException, NotAcceptableException, NotValidDataException {
+	public void deleteMeetingDeletesLabels() throws PermissionDeniedException, RessourceNotFoundException, NotAcceptableException {
 		// Given
 		String uuid = "7cc82183-0d47-439a-a00c-38f7a5a01fce";
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.USER, null);
@@ -449,7 +449,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void deleteMeetingDeletesAdditionalInfo() throws PermissionDeniedException, RessourceNotFoundException, NotAcceptableException, NotValidDataException {
+	public void deleteMeetingDeletesAdditionalInfo() throws PermissionDeniedException, RessourceNotFoundException, NotAcceptableException {
 		// Given
 		String uuid = "7cc82183-0d47-439a-a00c-38f7a5a01fce";
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.USER, null);
@@ -515,7 +515,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testRoleUserUpdateMeetingWithStatusProvisionedProblemsReturnsError() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testRoleUserUpdateMeetingWithStatusProvisionedProblemsReturnsError() throws RessourceNotFoundException, PermissionDeniedException {
 
 		// Given
 		String uuid = "7cc82183-0d47-439a-a00c-38f7a5a01fce";
@@ -609,7 +609,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testCreateMeetingSchedulingInfoReservedNotFound() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testCreateMeetingSchedulingInfoReservedNotFound() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -629,7 +629,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testCreateMeetingSchedulingInfoReservedOtherOrganisation() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testCreateMeetingSchedulingInfoReservedOtherOrganisation() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -700,7 +700,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testCanNotCreateMeetingWhenNoScheduleAvailable() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testCanNotCreateMeetingWhenNoScheduleAvailable() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -914,7 +914,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testCreateMeetingPinAndReservationCombination() throws RessourceNotFoundException, PermissionDeniedException, NotAcceptableException, NotValidDataException {
+	public void testCreateMeetingPinAndReservationCombination() throws RessourceNotFoundException, PermissionDeniedException, NotAcceptableException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -960,7 +960,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testCreateMeetingCustomUriWithoutDomainNotAllowed() throws RessourceNotFoundException, PermissionDeniedException, NotAcceptableException, NotValidDataException {
+	public void testCreateMeetingCustomUriWithoutDomainNotAllowed() throws RessourceNotFoundException, PermissionDeniedException, NotAcceptableException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -1055,7 +1055,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testCanNotCreateAdhocMeetingOnNonAdhocOrganisation() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testCanNotCreateAdhocMeetingOnNonAdhocOrganisation() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -1077,7 +1077,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testCanNotCreateAdhocMeetingOnNonAdhocOrganisationInTree() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testCanNotCreateAdhocMeetingOnNonAdhocOrganisationInTree() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -1242,7 +1242,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testCreateMeetingFailsOnDuplicateInfoKey() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testCreateMeetingFailsOnDuplicateInfoKey() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -1272,7 +1272,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testGetMeetingByOrganizedByOtherUser() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testGetMeetingByOrganizedByOtherUser() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.USER, null);
 
@@ -1286,7 +1286,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testGetMeetingByOrganizedBySameUser() throws PermissionDeniedException, RessourceNotFoundException, NotValidDataException {
+	public void testGetMeetingByOrganizedBySameUser() throws PermissionDeniedException, RessourceNotFoundException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.USER, null);
 
@@ -1300,7 +1300,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testGetMeetingByOrganizedAdmin() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testGetMeetingByOrganizedAdmin() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -1313,7 +1313,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testGetMeetingByUriUser() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testGetMeetingByUriUser() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.USER, null);
 
@@ -1326,7 +1326,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testGetMeetingByUriAdmin() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testGetMeetingByUriAdmin() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -1339,7 +1339,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testGetMeetingByUriWithoutDomainUser() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testGetMeetingByUriWithoutDomainUser() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.USER, null);
 
@@ -1353,7 +1353,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testGetMeetingByUriWithoutDomainAdmin() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testGetMeetingByUriWithoutDomainAdmin() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -1367,7 +1367,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testGetMeetingByUriWithDomainUserSingle() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testGetMeetingByUriWithDomainUserSingle() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.USER, null);
 
@@ -1381,7 +1381,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testGetMeetingByUriWithDomainAdminSingle() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testGetMeetingByUriWithDomainAdminSingle() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -1395,7 +1395,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testGetMeetingByLabelUser() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testGetMeetingByLabelUser() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.USER, null);
 
@@ -1408,7 +1408,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testGetMeetingByLabelAdmin() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testGetMeetingByLabelAdmin() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -1574,7 +1574,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testGenericSearchAdmin() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testGenericSearchAdmin() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
@@ -1614,7 +1614,7 @@ public class MeetingServiceImplTest {
 	}
 
 	@Test
-	public void testGenericSearchAdminWithoutDates() throws RessourceNotFoundException, PermissionDeniedException, NotValidDataException {
+	public void testGenericSearchAdminWithoutDates() throws RessourceNotFoundException, PermissionDeniedException {
 		UUID uuid = UUID.randomUUID();
 		UserContext userContext = new UserContextImpl("org", "test@test.dk", UserRole.ADMIN, null);
 
