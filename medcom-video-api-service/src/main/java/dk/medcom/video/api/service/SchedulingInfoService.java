@@ -24,7 +24,7 @@ public interface SchedulingInfoService {
     SchedulingInfo getSchedulingInfoByUuid(String uuid) throws RessourceNotFoundException, PermissionDeniedException;
 
     @Transactional(rollbackFor = Throwable.class)
-    SchedulingInfo createSchedulingInfo(Meeting meeting, CreateMeetingDto createMeetingDto) throws NotAcceptableException, PermissionDeniedException, NotValidDataException;
+    SchedulingInfo createSchedulingInfo(Meeting meeting, CreateMeetingDto createMeetingDto, boolean policyManaged) throws NotAcceptableException, PermissionDeniedException, NotValidDataException;
 
     @Transactional(rollbackFor = Throwable.class)
     SchedulingInfo updateSchedulingInfo(String uuid, UpdateSchedulingInfoDto updateSchedulingInfoDto) throws RessourceNotFoundException, PermissionDeniedException;
