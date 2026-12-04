@@ -423,7 +423,7 @@ public class SchedulingInfoServiceImplTest {
 
         CreateMeetingDto createMeetingDto = new CreateMeetingDto();
         createMeetingDto.setSchedulingTemplateId(SCHEDULING_TEMPLATE_ID);
-        SchedulingInfo schedulingInfo = schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto);
+        SchedulingInfo schedulingInfo = schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto, false);
 
         assertNotNull(schedulingInfo);
         assertEquals(calculatedStartTime, schedulingInfo.getvMRStartTime());
@@ -463,7 +463,6 @@ public class SchedulingInfoServiceImplTest {
 
         Organisation organisation = new Organisation();
         organisation.setOrganisationId(POLICY_MANAGED_ORG);
-        Mockito.when(organisationServiceClientV2.getOrganisationByCode(POLICY_MANAGED_ORG)).thenReturn(createPolicyManagedStrategyOrganisation());
         Mockito.when(meetingUserService.getOrCreateCurrentMeetingUser()).thenReturn(createMeetingUser(organisation));
 
         Meeting meeting = new Meeting();
@@ -473,13 +472,14 @@ public class SchedulingInfoServiceImplTest {
 
         CreateMeetingDto createMeetingDto = new CreateMeetingDto();
         createMeetingDto.setSchedulingTemplateId(SCHEDULING_TEMPLATE_ID);
-        schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto);
+        schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto, true);
 
         ArgumentCaptor<SchedulingInfo> schedulingInfoServiceArgumentCaptor = ArgumentCaptor.forClass(SchedulingInfo.class);
         Mockito.verify(schedulingInfoRepository, times(1)).save(schedulingInfoServiceArgumentCaptor.capture());
         SchedulingInfo capturedSchedulingInfo = schedulingInfoServiceArgumentCaptor.getValue();
 
         assertTrue(capturedSchedulingInfo.isPolicyManaged());
+        Mockito.verify(organisationServiceClientV2, times(0)).getOrganisationByCode(Mockito.any());
         assertEquals(ProvisionStatus.PROVISIONED_OK, capturedSchedulingInfo.getProvisionStatus());
         Mockito.verify(schedulingInfoEventPublisher, times(1)).publishEvent(Mockito.any(), Mockito.eq(true), Mockito.eq(true));
     }
@@ -499,7 +499,7 @@ public class SchedulingInfoServiceImplTest {
 
         CreateMeetingDto createMeetingDto = new CreateMeetingDto();
         createMeetingDto.setSchedulingTemplateId(SCHEDULING_TEMPLATE_ID);
-        schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto);
+        schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto, false);
 
         ArgumentCaptor<SchedulingInfo> schedulingInfoServiceArgumentCaptor = ArgumentCaptor.forClass(SchedulingInfo.class);
         Mockito.verify(schedulingInfoRepository, times(1)).save(schedulingInfoServiceArgumentCaptor.capture());
@@ -534,7 +534,7 @@ public class SchedulingInfoServiceImplTest {
         createMeetingDto.setGuestPin(4321);
         createMeetingDto.setCallType("this-call-type");
         createMeetingDto.setSchedulingTemplateId(SCHEDULING_TEMPLATE_ID);
-        SchedulingInfo schedulingInfo = schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto);
+        SchedulingInfo schedulingInfo = schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto, false);
 
         assertNotNull(schedulingInfo);
         assertEquals(calculatedStartTime, schedulingInfo.getvMRStartTime());
@@ -591,7 +591,7 @@ public class SchedulingInfoServiceImplTest {
         Mockito.when(schedulingInfoRepository.findOneByUriWithoutDomainAndUriDomain(createMeetingDto.getUriWithoutDomain(), schedulingTemplateIdOne.getUriDomain())).thenReturn(new SchedulingInfo());
 
         try {
-            schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto);
+            schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto, false);
             fail();
         }
         catch(NotValidDataException e) {
@@ -630,7 +630,7 @@ public class SchedulingInfoServiceImplTest {
         Mockito.doThrow(new NotValidDataException(NotValidDataErrors.URI_IS_INVALID)).when(customUriValidator).validate(createMeetingDto.getUriWithoutDomain());
 
         try {
-            schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto);
+            schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto, false);
             fail();
         }
         catch(NotValidDataException e) {
@@ -1350,14 +1350,6 @@ public class SchedulingInfoServiceImplTest {
         dk.medcom.video.api.organisation.model.Organisation organisation = new dk.medcom.video.api.organisation.model.Organisation();
         organisation.setPoolSize(10);
         organisation.setCode(POOL_ORG);
-
-        return organisation;
-    }
-
-    private dk.medcom.video.api.organisation.model.Organisation createPolicyManagedStrategyOrganisation() {
-        dk.medcom.video.api.organisation.model.Organisation organisation = new dk.medcom.video.api.organisation.model.Organisation();
-        organisation.setCode(POLICY_MANAGED_ORG);
-        organisation.setPolicyServerEnabled(true);
 
         return organisation;
     }

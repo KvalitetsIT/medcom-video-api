@@ -151,7 +151,7 @@ public class SchedulingInfoServiceImpl implements SchedulingInfoService {
 
 	@Transactional(rollbackFor = Throwable.class)
 	@Override
-	public SchedulingInfo createSchedulingInfo(Meeting meeting, CreateMeetingDto createMeetingDto) throws NotAcceptableException, PermissionDeniedException, NotValidDataException {
+	public SchedulingInfo createSchedulingInfo(Meeting meeting, CreateMeetingDto createMeetingDto, boolean policyManaged) throws NotAcceptableException, PermissionDeniedException, NotValidDataException {
 		LOGGER.debug("Entry createSchedulingInfo");
 		SchedulingTemplate schedulingTemplate = null;
 		SchedulingInfo schedulingInfo = new SchedulingInfo();
@@ -224,7 +224,7 @@ public class SchedulingInfoServiceImpl implements SchedulingInfoService {
 
 		schedulingInfo.setMeeting(meeting);
 		schedulingInfo.setOrganisation(meeting.getOrganisation());
-		schedulingInfo.setPolicyManaged(isPolicyServerEnabled(meeting.getOrganisation().getOrganisationId()));
+		schedulingInfo.setPolicyManaged(policyManaged);
 
 		schedulingInfo.setPortalLink(portalLinkBuilder.buildPortalLink(meeting.getStartTime(), schedulingInfo));
 		schedulingInfo.setDirectMedia(schedulingTemplate.getDirectMedia());
@@ -336,11 +336,6 @@ public class SchedulingInfoServiceImpl implements SchedulingInfoService {
 
 	private SchedulingInfoEvent createSchedulingInfoEvent(SchedulingInfo schedulingInfo, MessageType messageType) {
 		return SchedulingInfoEventMapper.map(schedulingInfo, messageType);
-	}
-
-	private boolean isPolicyServerEnabled(String organisationId) {
-		var organisation = organisationServiceClientV2.getOrganisationByCode(organisationId);
-		return organisation != null && organisation.isPolicyServerEnabled();
 	}
 
 	private String generateUriWithoutDomain(SchedulingTemplate schedulingTemplate) throws NotAcceptableException {
