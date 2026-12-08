@@ -578,7 +578,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 
-		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 		Mockito.verify(schedulingInfoService, times(1)).attachMeetingToSchedulingInfo(Mockito.eq(result), Mockito.any(CreateMeetingDto.class));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 	}
@@ -672,7 +672,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 
-		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 		Mockito.verify(schedulingInfoService, times(0)).attachMeetingToSchedulingInfo(Mockito.eq(result), Mockito.any(CreateMeetingDto.class));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 	}
@@ -694,7 +694,8 @@ public class MeetingServiceImplTest {
 		Meeting result = meetingService.createMeeting(input);
 		assertNotNull(result);
 
-		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.eq(true));
+		Mockito.verify(organisationService, times(1)).isPolicyServerEnabledForUserOrganisation();
 		Mockito.verify(schedulingInfoService, times(0)).attachMeetingToSchedulingInfo(Mockito.eq(result), Mockito.any(CreateMeetingDto.class));
 	}
 
@@ -754,7 +755,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 
-		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 		Mockito.verify(schedulingInfoService, times(1)).attachMeetingToSchedulingInfo(Mockito.eq(result), Mockito.any(CreateMeetingDto.class));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 
@@ -820,7 +821,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 
-		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 		Mockito.verify(meetingLabelRepository, times(1)).saveAll(Mockito.argThat(x -> !x.iterator().hasNext()));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 
@@ -859,7 +860,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 
-		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 		Mockito.verify(meetingLabelRepository, times(1)).saveAll(Mockito.argThat(x -> !x.iterator().hasNext()));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 
@@ -898,7 +899,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 
-		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 		Mockito.verify(meetingLabelRepository, times(1)).saveAll(Mockito.argThat(x -> !x.iterator().hasNext()));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 
@@ -1019,7 +1020,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 
-		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 		Mockito.verify(schedulingInfoService, times(0)).attachMeetingToSchedulingInfo(Mockito.eq(result), Mockito.any(CreateMeetingDto.class));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 
@@ -1151,7 +1152,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 
-		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 		Mockito.verify(schedulingInfoService, times(1)).attachMeetingToSchedulingInfo(Mockito.eq(result), Mockito.any(CreateMeetingDto.class));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 	}
@@ -1203,7 +1204,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 		assertEquals(12, result.getShortId().length());
-		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 		Mockito.verify(schedulingInfoService, times(1)).attachMeetingToSchedulingInfo(Mockito.eq(result), Mockito.any(CreateMeetingDto.class));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 	}
@@ -1237,7 +1238,7 @@ public class MeetingServiceImplTest {
 		;
 
         assertThrows(NotValidDataException.class, () -> meetingService.createMeeting(input));
-		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 	}
 
 	@Test
@@ -1441,7 +1442,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 
-		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 		Mockito.verify(schedulingInfoService, times(1)).attachMeetingToSchedulingInfo(Mockito.eq(result), Mockito.any(CreateMeetingDto.class));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 	}
@@ -1470,7 +1471,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 
-		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(0)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 		Mockito.verify(schedulingInfoService, times(1)).attachMeetingToSchedulingInfo(Mockito.eq(result), Mockito.eq(input));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 	}
@@ -1498,7 +1499,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 
-		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 		Mockito.verify(schedulingInfoService, times(1)).attachMeetingToSchedulingInfo(Mockito.eq(result), Mockito.any(CreateMeetingDto.class));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 	}
@@ -1527,7 +1528,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 
-		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), argThat(createMeetingDto -> createMeetingDto.getVmrType().equals(input.getVmrType())));
+		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), argThat(createMeetingDto -> createMeetingDto.getVmrType().equals(input.getVmrType())), Mockito.anyBoolean());
 		Mockito.verify(schedulingInfoService, times(1)).attachMeetingToSchedulingInfo(Mockito.eq(result), argThat(createMeetingDto -> createMeetingDto.getVmrType().equals(input.getVmrType())));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 	}
@@ -1567,7 +1568,7 @@ public class MeetingServiceImplTest {
 		assertEquals(input.getOrganizedByEmail(), result.getOrganizedByUser().getEmail());
 		assertEquals(input.getStartTime(), result.getStartTime());
 
-		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any());
+		Mockito.verify(schedulingInfoService, times(1)).createSchedulingInfo(Mockito.any(), Mockito.any(), Mockito.anyBoolean());
 		Mockito.verify(schedulingInfoService, times(1)).attachMeetingToSchedulingInfo(Mockito.eq(result), Mockito.any(CreateMeetingDto.class));
 		Mockito.verify(meetingAdditionalInfoRepository, times(1)).saveAll(Mockito.any());
 	}

@@ -186,7 +186,7 @@ public class MeetingServiceImpl implements MeetingService {
 		if(createMeetingDto.getUriWithoutDomain() != null) {
 			if(organisationService.getUserOrganisation().getAllowCustomUriWithoutDomain()) {
 				LOGGER.info("Using custom uriWithoutDomain for meeting in organisation {}", organisationService.getUserOrganisation().getOrganisationId());
-				schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto);
+				schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto, organisationService.isPolicyServerEnabledForUserOrganisation());
 				return;
 			}
 			else {
@@ -202,7 +202,7 @@ public class MeetingServiceImpl implements MeetingService {
 		// If host pin or guest pin used we can not use pool scheduling info.
 		if(createMeetingDto.getHostPin() != null || createMeetingDto.getGuestPin() != null) {
 			LOGGER.info("Using custom guest pin ({}) or host pin ({}) for meeting.", createMeetingDto.getGuestPin(), createMeetingDto.getHostPin());
-			schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto);
+			schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto, organisationService.isPolicyServerEnabledForUserOrganisation());
 			return;
 		}
 
@@ -215,8 +215,9 @@ public class MeetingServiceImpl implements MeetingService {
 		performanceLogger.logTimeSinceCreation();
 		performanceLogger.reset("attachOrCreateSchedulingInfo. future meeting");
 
-		if(isFutureMeeting(createMeetingDto) || organisationService.isPolicyServerEnabledForUserOrganisation()) {
-			schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto);
+		boolean policyManaged = organisationService.isPolicyServerEnabledForUserOrganisation();
+		if(isFutureMeeting(createMeetingDto) || policyManaged) {
+			schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto, policyManaged);
 			return;
 		}
 		performanceLogger.logTimeSinceCreation();
@@ -233,7 +234,7 @@ public class MeetingServiceImpl implements MeetingService {
 		}
 		else {
 			if(schedulingInfo == null) {
-				schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto);
+				schedulingInfoService.createSchedulingInfo(meeting, createMeetingDto, false);
 			}
 		}
 
