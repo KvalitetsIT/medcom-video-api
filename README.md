@@ -11,6 +11,8 @@ Video api'ets database er struktureret som følger
 API'ets snitflade dokumentation kan findes på swaggerhub:
 https://api-docs.vconf.dk/videoapi/v1/videoapi/
 
+Ændres api'ets snitflader (video api yaml filerne) skal documentation/docker/versions filen opdateres med nyt versionsnummer
+
 ## Test7
 ### Unit test
 Der udvikles løbende unit test til koden på formen: præcondition (Given), udførsel (When), tjek (Then)
