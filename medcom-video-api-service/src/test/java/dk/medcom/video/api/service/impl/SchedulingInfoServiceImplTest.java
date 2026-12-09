@@ -359,7 +359,7 @@ public class SchedulingInfoServiceImplTest {
         createMeetingDto.setGuestPin(1234);
 
         // when
-        var error = assertThrows(NotValidDataException.class, () -> createSchedulingInfoService().createSchedulingInfo(meeting, createMeetingDto));
+        var error = assertThrows(NotValidDataException.class, () -> createSchedulingInfoService().createSchedulingInfo(meeting, createMeetingDto, false));
 
         // then
         assertEquals(NotValidDataErrors.INVALID_PIN_LENGTH.getErrorCode(), error.getErrorCode());
